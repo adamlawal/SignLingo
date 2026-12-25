@@ -1,3 +1,40 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --ink: #14213d;
+  --coral: #ff7f5c;
+  --sky: #dcebff;
+  --quiet: #4d5a78;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: 'Onest Variable', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .key {
+    @apply flex min-h-11 items-center justify-center rounded-lg border-2 border-[var(--ink)] bg-white font-bold transition-transform;
+    box-shadow: 0 4px 0 var(--ink);
+  }
+  .key:hover:not(:disabled) {
+    background: var(--sky);
+  }
+  .key:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--ink);
+  }
+  .key:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+}
