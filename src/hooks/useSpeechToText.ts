@@ -2,6 +2,7 @@ import { useState, useRef, useCallback } from 'react';
 
 interface SpeechRecognitionEvent {
   results: {
+    length: number;
     [key: number]: {
       [key: number]: {
         transcript: string;

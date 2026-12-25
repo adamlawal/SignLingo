@@ -9,8 +9,6 @@ interface AvatarProps {
 
 const Avatar: React.FC<AvatarProps> = ({ animation }) => {
   const meshRef = useRef<THREE.Group>(null);
-  const leftArmRef = useRef<THREE.Group>(null);
-  const rightArmRef = useRef<THREE.Group>(null);
   const leftForearmRef = useRef<THREE.Group>(null);
   const rightForearmRef = useRef<THREE.Group>(null);
   const leftHandRef = useRef<THREE.Group>(null);
@@ -198,7 +196,7 @@ const Avatar: React.FC<AvatarProps> = ({ animation }) => {
           <HandGroup 
             isLeft={true} 
             handRef={leftHandRef}
-            fingerPositions={getFingerPositions(animation, true)}
+            fingerPositions={getFingerPositions(animation)}
           />
         </animated.group>
       </animated.group>
@@ -213,7 +211,7 @@ const Avatar: React.FC<AvatarProps> = ({ animation }) => {
           <HandGroup 
             isLeft={false} 
             handRef={rightHandRef}
-            fingerPositions={getFingerPositions(animation, false)}
+            fingerPositions={getFingerPositions(animation)}
           />
         </animated.group>
       </animated.group>
@@ -367,7 +365,7 @@ function generateFingerspellingPoses() {
 }
 
 // Enhanced finger positions for realistic hand shapes
-function getFingerPositions(animation: string, isLeft: boolean) {
+function getFingerPositions(animation: string) {
   const defaultFingers = {
     thumb: [0, 0, 0],
     index: [0, 0, 0],
