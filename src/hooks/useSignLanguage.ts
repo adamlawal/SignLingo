@@ -109,7 +109,6 @@ const WORD_MAPPINGS: Record<string, string> = {
   // Places
   'home': 'HOME',
   'school': 'SCHOOL',
-  'work': 'WORK',
   'hospital': 'HOSPITAL',
   'store': 'STORE',
   'restaurant': 'RESTAURANT',
