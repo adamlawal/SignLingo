@@ -1,5 +1,5 @@
 import React from 'react';
-import { Settings, Library, TestTube, Hand } from 'lucide-react';
+import { Library, Hand } from 'lucide-react';
 
 interface ControlPanelProps {
   onShowLibrary: () => void;
@@ -99,11 +99,6 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
         </button>
       </div>
 
-      {/* Settings */}
-      <button className="w-full flex items-center justify-center space-x-2 px-4 py-3 bg-white/5 hover:bg-white/15 text-white font-medium rounded-xl transition-all duration-200 border border-white/20 hover:border-white/40 transform hover:scale-105 active:scale-95">
-        <Settings size={20} />
-        <span>Settings</span>
-      </button>
     </div>
   );
 };
