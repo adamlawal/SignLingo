@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Environment, PerspectiveCamera } from '@react-three/drei';
+import { OrbitControls, PerspectiveCamera } from '@react-three/drei';
 import { Mic, MicOff, Play, Pause, Settings, Volume2 } from 'lucide-react';
 import Avatar from './components/Avatar';
 import InputPanel from './components/InputPanel';
@@ -123,7 +123,7 @@ function App() {
                     minDistance={3}
                     maxPolarAngle={Math.PI / 2}
                   />
-                  <Environment preset="studio" />
+                  <hemisphereLight args={["#ffffff", "#8fa3bf", 1.2]} />
                 </Canvas>
               </div>
             </div>
